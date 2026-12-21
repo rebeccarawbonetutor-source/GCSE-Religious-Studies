@@ -1,160 +1,1391 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GCSE Religious Studies — Index</title>
-    <style>
-        :root {
-            --bg-color: #f8fafc;
-            --card-bg: #ffffff;
-            --card-border: #94a3b8;
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --accent-primary: #0369a1;
-            --accent-header: #075985;
-            --hover-bg: #f1f5f9;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="haven">
+  <title>Eduqas GCSE Religious Studies route A</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+      /* Page and surfaces */
+      --background: #f6f7f6;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #eef1ef;
+      --surface-container-selected: #dbe2dd;
 
-        body {
-            font-family: "Century Gothic", "CenturyGothic", "AppleGothic", sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            font-size: 1.02rem;
-            line-height: 1.5;
-        }
+      /* Ink */
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
 
-        header {
-            padding: 3rem 1rem 2rem;
-            text-align: center;
-            background: #ffffff;
-            border-bottom: 1px solid #cbd5e1;
-        }
+      /* Rules */
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
 
-        header h1 {
-            font-size: 2.2rem;
-            color: var(--accent-header);
-            font-weight: 700;
-        }
+      /* Accents */
+      --primary: #345266;
+      --primary-hover: #284050;
+      --on-primary: #ffffff;
+      --primary-container: #e4ebf0;
+      --on-primary-container: #223746;
+      --secondary: #48644c;
+      --secondary-hover: #39503d;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 3rem 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 2.5rem;
-            width: 100%;
-        }
+      /* Data series */
+      --data-1: #345266;
+      --data-2: #48644c;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
 
-        .paper {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-left: 5px solid var(--accent-primary);
-            border-radius: 8px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
-        }
+      /* Fonts */
+      --font-headline: 'Century Gothic', 'Outfit', sans-serif;
+      --font-body: 'Century Gothic', 'Outfit', sans-serif;
+      --font-label: 'Century Gothic', 'Outfit', sans-serif;
 
-        .paper-title {
-            font-size: 1.5rem;
-            color: var(--accent-header);
-            font-weight: bold;
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 0.6rem;
-            margin-bottom: 1rem;
-        }
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
 
-        .paper-sub {
-            font-size: 0.98rem;
-            color: var(--text-muted);
-            margin-bottom: 1rem;
-        }
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
 
-        .themes {
-            display: flex;
-            flex-direction: column;
-            gap: 0.7rem;
-        }
+      /* Semantic */
+      --positive: #48644c;
+      --warning: #9a6729;
+      --focus: #345266;
 
-        .theme-link {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-left: 3px solid var(--accent-primary);
-            border-radius: 0 6px 6px 0;
-            padding: 0.9rem 1.1rem;
-            text-decoration: none;
-            color: var(--text-main);
-            font-weight: 600;
-            font-size: 1.05rem;
-            transition: background-color 0.2s ease;
-        }
+      /* Type scale (Dashboard / Hub) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.375rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78125rem;
 
-        .theme-link:hover {
-            background-color: var(--hover-bg);
-        }
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
 
-        .theme-link .arrow {
-            color: var(--accent-primary);
-            font-weight: bold;
-        }
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
 
-        .theme-link.single {
-            font-size: 1.15rem;
-        }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-        @media (max-width: 640px) {
-            .container { padding: 2rem 1rem; }
-            header h1 { font-size: 1.6rem; }
-        }
-    </style>
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    /* Shell container */
+    .shell {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    /* Site Header */
+    .site-header {
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-xl) 0 var(--space-lg);
+    }
+
+    .header-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .headline {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .headline strong {
+      font-weight: 600;
+    }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 62ch;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .meta-dot {
+      color: var(--outline);
+      user-select: none;
+    }
+
+    /* Revision summary panel inside header */
+    .readiness-panel {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .readiness-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .readiness-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .readiness-count {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 0.375rem;
+      background-color: var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--secondary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .readiness-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 1.5rem;
+    }
+
+    .readiness-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .btn-text-reset {
+      background: transparent;
+      border: none;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--primary);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .btn-text-reset:hover {
+      background-color: var(--surface-container-selected);
+    }
+
+    .btn-text-reset[hidden] {
+      display: none;
+    }
+
+    /* Main grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Prominent Exam Question Practice Card */
+    .practice-wrapper {
+      container-type: inline-size;
+    }
+
+    .practice-card {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    @container (max-width: 640px) {
+      .practice-card {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+    }
+
+    .practice-tag {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--surface-container-low);
+      color: var(--secondary);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+    }
+
+    .practice-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .practice-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .practice-title a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .practice-desc {
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+      max-width: 60ch;
+    }
+
+    .practice-marks {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--body-size);
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .cta-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .cta-primary svg {
+      width: 1.125rem;
+      height: 1.125rem;
+      flex-shrink: 0;
+    }
+
+    /* Filter toolbar */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .filter-pill:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .search-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: min(260px, 100%);
+    }
+
+    .search-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+
+    .search-input::placeholder {
+      color: var(--on-surface-variant);
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    /* Papers grid */
+    .papers-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .papers-secondary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .paper-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .paper-card.paper-faith {
+      border-left-color: var(--secondary);
+    }
+
+    .paper-card[hidden] {
+      display: none;
+    }
+
+    .paper-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .paper-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .paper-faith .paper-title {
+      color: var(--secondary);
+    }
+
+    .paper-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .paper-sub {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .themes-single {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    @container (max-width: 580px) {
+      .themes-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Unit item row: sibling link + status button */
+    .unit-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: stretch;
+      gap: var(--space-sm);
+    }
+
+    .unit-row[hidden] {
+      display: none;
+    }
+
+    .theme-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      background-color: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-sm) var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--body-size);
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .paper-faith .theme-link {
+      border-left-color: var(--secondary);
+    }
+
+    .theme-link:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .theme-link.single {
+      font-size: var(--subhead-size);
+    }
+
+    .theme-link-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+    }
+
+    .theme-link-sub {
+      font-size: var(--label-size);
+      font-weight: 400;
+      color: var(--on-surface-variant);
+    }
+
+    .arrow-icon {
+      color: var(--primary);
+      width: 1.125rem;
+      height: 1.125rem;
+      flex-shrink: 0;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+
+    .paper-faith .arrow-icon {
+      color: var(--secondary);
+    }
+
+    .theme-link:hover .arrow-icon {
+      transform: translateX(2px);
+    }
+
+    /* Status toggle pill button */
+    .status-btn {
+      min-height: 48px;
+      min-width: 108px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .status-btn:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .status-btn[data-status="revising"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .status-btn[data-status="confident"] {
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      border-color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--outline);
+      flex-shrink: 0;
+    }
+
+    .status-btn[data-status="revising"] .status-dot {
+      background-color: var(--primary);
+    }
+
+    .status-btn[data-status="confident"] .status-dot {
+      background-color: var(--secondary);
+    }
+
+    /* Empty state */
+    .empty-state {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .empty-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: transparent;
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: var(--space-xs);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    /* Assessment Reference Section */
+    .section-divider {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .section-heading strong {
+      font-weight: 600;
+    }
+
+    .section-lead {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+
+    .table-wrap {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: var(--body-size);
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .num-col {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .inline-link {
+      color: var(--primary);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .inline-link:hover {
+      text-decoration-thickness: 2px;
+      color: var(--primary-hover);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-lg) 0 var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 760px) {
+      .header-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell,
+      .page-grid {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+      }
+
+      .unit-row {
+        grid-template-columns: 1fr;
+      }
+
+      .status-btn {
+        justify-content: flex-start;
+        min-height: 44px;
+      }
+
+      .filter-toolbar {
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <h1>GCSE Religious Studies</h1>
-    </header>
-
-    <div class="container">
-
-        <div class="paper">
-            <div class="paper-title">Paper 1</div>
-            <div class="paper-sub">Religious, Philosophical and Ethical Studies in the Modern World</div>
-            <div class="themes">
-                <a href="relationships.html" class="theme-link">Theme 1: Issues of relationships <span class="arrow">&#8594;</span></a>
-                <a href="lifeanddeath.html" class="theme-link">Theme 2: Issues of life and death <span class="arrow">&#8594;</span></a>
-                <a href="goodandevil.html" class="theme-link">Theme 3: Issues of good and evil <span class="arrow">&#8594;</span></a>
-                <a href="humanrights.html" class="theme-link">Theme 4: Issues of human rights <span class="arrow">&#8594;</span></a>
-            </div>
+  <header class="site-header">
+    <div class="shell">
+      <div class="header-layout">
+        <div>
+          <p class="kicker">Specification &amp; revision index · Route A</p>
+          <h1 class="headline">Eduqas GCSE <strong>Religious Studies</strong> route A</h1>
+          <p class="caption-sage">Content guides for all three examination papers alongside dedicated exam question practice.</p>
+          <div class="meta-strip" aria-label="Course overview">
+            <span>3 examination papers</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span>6 specification units</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span>Question practice hub</span>
+          </div>
         </div>
 
-        <div class="paper">
-            <div class="paper-title">Paper 2</div>
-            <div class="themes">
-                <a href="paper2-christianity.html" class="theme-link single">Christianity <span class="arrow">&#8594;</span></a>
-            </div>
-        </div>
-
-        <div class="paper">
-            <div class="paper-title">Paper 3</div>
-            <div class="themes">
-                <a href="paper3-islam.html" class="theme-link single">Islam <span class="arrow">&#8594;</span></a>
-            </div>
-        </div>
-
+        <aside class="readiness-panel" aria-label="Revision readiness summary">
+          <div class="readiness-top">
+            <span class="readiness-label">Revision readiness</span>
+            <span class="readiness-count" id="readiness-count">0 / 6 confident</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="readiness-bar-wrap" aria-label="Units marked confident">
+            <div class="progress-fill" id="readiness-fill"></div>
+          </div>
+          <div class="readiness-foot">
+            <p class="readiness-note" id="readiness-note">Mark each unit below as you revise.</p>
+            <button type="button" class="btn-text-reset" id="reset-progress-btn" onclick="handleResetProgress(this)" hidden>Reset</button>
+          </div>
+        </aside>
+      </div>
     </div>
+  </header>
 
+  <main class="page-grid">
+
+    <!-- Prominent Exam Question Practice Card -->
+    <section class="practice-wrapper" aria-labelledby="practice-heading">
+      <div class="practice-card">
+        <div>
+          <span class="practice-tag">Practice hub</span>
+          <h2 class="practice-title" id="practice-heading">
+            <a href="Question-hub.html">Exam question practice</a>
+          </h2>
+          <p class="practice-desc">Practise structured Eduqas Route A responses across all four themes, Christianity, and Islam—covering definition, description, explanation, and extended evaluation questions.</p>
+          <p class="practice-marks">Question structure: a) 2 marks · b) 5 marks · c) 8 marks · d) 15 marks</p>
+        </div>
+        <div>
+          <a href="Question-hub.html" class="cta-primary">
+            <span>Open Question Hub</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10h12"></path>
+              <path d="m11 5 5 5-5 5"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Search Controls -->
+    <section aria-label="Filter specification units">
+      <div class="filter-toolbar">
+        <div class="filter-group">
+          <span class="field-label" id="filter-label">Show paper or status</span>
+          <div class="filter-pills" role="group" aria-labelledby="filter-label">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true" onclick="setPaperFilter('all')">All papers</button>
+            <button type="button" class="filter-pill" data-filter="paper1" aria-pressed="false" onclick="setPaperFilter('paper1')">Paper 1: Themes</button>
+            <button type="button" class="filter-pill" data-filter="paper2" aria-pressed="false" onclick="setPaperFilter('paper2')">Paper 2: Christianity</button>
+            <button type="button" class="filter-pill" data-filter="paper3" aria-pressed="false" onclick="setPaperFilter('paper3')">Paper 3: Islam</button>
+            <button type="button" class="filter-pill" data-filter="needs-revision" aria-pressed="false" onclick="setPaperFilter('needs-revision')">Needs revision</button>
+          </div>
+        </div>
+
+        <div class="search-field">
+          <label for="unit-search" class="field-label">Filter topics</label>
+          <input type="search" id="unit-search" class="search-input" placeholder="e.g. relationships, Islam, death" oninput="handleSearchInput(this.value)">
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Page Cards -->
+    <section class="papers-section" aria-label="Course papers and themes">
+
+      <!-- Paper 1 -->
+      <article class="paper-card" id="card-paper1" data-paper="paper1">
+        <div class="paper-header">
+          <h2 class="paper-title">Paper 1</h2>
+          <span class="paper-badge">2 hours · 50% of qualification</span>
+        </div>
+        <p class="paper-sub">Religious, Philosophical and Ethical Studies in the Modern World</p>
+
+        <div class="themes-grid">
+          <div class="unit-row" data-unit-id="theme1" data-paper="paper1" data-keywords="theme 1 issues of relationships family marriage divorce sexuality gender">
+            <a href="relationships.html" class="theme-link">
+              <span class="theme-link-text">
+                <span>Theme 1: Issues of relationships</span>
+              </span>
+              <svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12"></path>
+                <path d="m11 5 5 5-5 5"></path>
+              </svg>
+            </a>
+            <button type="button" class="status-btn" data-unit-btn="theme1" data-status="not-started" onclick="cycleUnitStatus('theme1')" aria-label="Revision status for Theme 1: Issues of relationships">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text">Not started</span>
+            </button>
+          </div>
+
+          <div class="unit-row" data-unit-id="theme2" data-paper="paper1" data-keywords="theme 2 issues of life and death creation universe origins abortion euthanasia afterlife">
+            <a href="lifeanddeath.html" class="theme-link">
+              <span class="theme-link-text">
+                <span>Theme 2: Issues of life and death</span>
+              </span>
+              <svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12"></path>
+                <path d="m11 5 5 5-5 5"></path>
+              </svg>
+            </a>
+            <button type="button" class="status-btn" data-unit-btn="theme2" data-status="not-started" onclick="cycleUnitStatus('theme2')" aria-label="Revision status for Theme 2: Issues of life and death">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text">Not started</span>
+            </button>
+          </div>
+
+          <div class="unit-row" data-unit-id="theme3" data-paper="paper1" data-keywords="theme 3 issues of good and evil crime punishment forgiveness death penalty suffering morality">
+            <a href="goodandevil.html" class="theme-link">
+              <span class="theme-link-text">
+                <span>Theme 3: Issues of good and evil</span>
+              </span>
+              <svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12"></path>
+                <path d="m11 5 5 5-5 5"></path>
+              </svg>
+            </a>
+            <button type="button" class="status-btn" data-unit-btn="theme3" data-status="not-started" onclick="cycleUnitStatus('theme3')" aria-label="Revision status for Theme 3: Issues of good and evil">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text">Not started</span>
+            </button>
+          </div>
+
+          <div class="unit-row" data-unit-id="theme4" data-paper="paper1" data-keywords="theme 4 issues of human rights social justice prejudice discrimination wealth poverty extremism">
+            <a href="humanrights.html" class="theme-link">
+              <span class="theme-link-text">
+                <span>Theme 4: Issues of human rights</span>
+              </span>
+              <svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12"></path>
+                <path d="m11 5 5 5-5 5"></path>
+              </svg>
+            </a>
+            <button type="button" class="status-btn" data-unit-btn="theme4" data-status="not-started" onclick="cycleUnitStatus('theme4')" aria-label="Revision status for Theme 4: Issues of human rights">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text">Not started</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Paper 2 & Paper 3 side by side -->
+      <div class="papers-secondary-grid" id="secondary-papers-grid">
+        <article class="paper-card paper-faith" id="card-paper2" data-paper="paper2">
+          <div class="paper-header">
+            <h2 class="paper-title">Paper 2</h2>
+            <span class="paper-badge">1 hour · 25% of qualification</span>
+          </div>
+          <p class="paper-sub">Study of Christianity: beliefs, teachings and practices</p>
+
+          <div class="themes-single">
+            <div class="unit-row" data-unit-id="christianity" data-paper="paper2" data-keywords="paper 2 christianity beliefs teachings practices trinity jesus salvation worship sacraments">
+              <a href="paper2-christianity.html" class="theme-link single">
+                <span class="theme-link-text">
+                  <span>Christianity</span>
+                </span>
+                <svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10h12"></path>
+                  <path d="m11 5 5 5-5 5"></path>
+                </svg>
+              </a>
+              <button type="button" class="status-btn" data-unit-btn="christianity" data-status="not-started" onclick="cycleUnitStatus('christianity')" aria-label="Revision status for Paper 2: Christianity">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span class="status-text">Not started</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="paper-card paper-faith" id="card-paper3" data-paper="paper3">
+          <div class="paper-header">
+            <h2 class="paper-title">Paper 3</h2>
+            <span class="paper-badge">1 hour · 25% of qualification</span>
+          </div>
+          <p class="paper-sub">Study of a World Faith: beliefs, teachings and practices</p>
+
+          <div class="themes-single">
+            <div class="unit-row" data-unit-id="islam" data-paper="paper3" data-keywords="paper 3 islam beliefs teachings practices tawhid prophethood five pillars ten obligatory acts">
+              <a href="paper3-islam.html" class="theme-link single">
+                <span class="theme-link-text">
+                  <span>Islam</span>
+                </span>
+                <svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10h12"></path>
+                  <path d="m11 5 5 5-5 5"></path>
+                </svg>
+              </a>
+              <button type="button" class="status-btn" data-unit-btn="islam" data-status="not-started" onclick="cycleUnitStatus('islam')" aria-label="Revision status for Paper 3: Islam">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span class="status-text">Not started</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div class="empty-state" id="empty-state" hidden>
+        <p class="empty-title">No specification units match your current filter</p>
+        <p class="empty-desc" id="empty-desc">Try clearing your search term or switching back to all papers.</p>
+        <button type="button" class="btn-secondary" onclick="clearAllFilters()">Show all units</button>
+      </div>
+
+    </section>
+
+    <!-- Specification At-a-Glance Reference -->
+    <section class="section-divider" aria-labelledby="spec-heading">
+      <h2 class="section-heading" id="spec-heading">Examination <strong>structure</strong> at a glance</h2>
+      <p class="section-lead">All three components follow the Eduqas GCSE Religious Studies route A four-part question pattern. Use the <a href="Question-hub.html" class="inline-link">Exam question practice</a> hub to test timing and evaluation technique.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Component</th>
+              <th scope="col">Focus</th>
+              <th scope="col">Duration</th>
+              <th scope="col">Weighting</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Paper 1</strong></td>
+              <td>Religious, Philosophical and Ethical Studies in the Modern World (Themes 1–4)</td>
+              <td class="num-col">2 hours</td>
+              <td class="num-col">50%</td>
+            </tr>
+            <tr>
+              <td><strong>Paper 2</strong></td>
+              <td>Study of Christianity (beliefs, teachings and practices)</td>
+              <td class="num-col">1 hour</td>
+              <td class="num-col">25%</td>
+            </tr>
+            <tr>
+              <td><strong>Paper 3</strong></td>
+              <td>Study of a World Faith — Islam (beliefs, teachings and practices)</td>
+              <td class="num-col">1 hour</td>
+              <td class="num-col">25%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-inner">
+        <span>Eduqas GCSE Religious Studies route A · Study &amp; revision portal</span>
+        <a href="Question-hub.html" class="inline-link">Go to Exam question practice</a>
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const UNIT_IDS = ['theme1', 'theme2', 'theme3', 'theme4', 'christianity', 'islam'];
+    const STATUS_ORDER = ['not-started', 'revising', 'confident'];
+    const STATUS_LABELS = {
+      'not-started': `Not started`,
+      'revising': `Revising`,
+      'confident': `Confident`
+    };
+
+    const appState = {
+      statuses: {
+        theme1: 'not-started',
+        theme2: 'not-started',
+        theme3: 'not-started',
+        theme4: 'not-started',
+        christianity: 'not-started',
+        islam: 'not-started'
+      },
+      activeFilter: 'all',
+      searchQuery: ''
+    };
+
+    function renderStatuses() {
+      let confidentCount = 0;
+      let revisingCount = 0;
+
+      for (let i = 0; i < UNIT_IDS.length; i++) {
+        const unitId = UNIT_IDS[i];
+        const status = appState.statuses[unitId] || 'not-started';
+        if (status === 'confident') confidentCount++;
+        if (status === 'revising') revisingCount++;
+
+        const btn = document.querySelector(`[data-unit-btn="${unitId}"]`);
+        if (btn) {
+          btn.setAttribute('data-status', status);
+          const textEl = btn.querySelector('.status-text');
+          if (textEl) {
+            textEl.textContent = STATUS_LABELS[status] || `Not started`;
+          }
+        }
+      }
+
+      const countEl = document.getElementById('readiness-count');
+      if (countEl) {
+        countEl.textContent = `${confidentCount} / ${UNIT_IDS.length} confident`;
+      }
+
+      const barWrap = document.getElementById('readiness-bar-wrap');
+      if (barWrap) {
+        barWrap.setAttribute('aria-valuenow', String(confidentCount));
+      }
+
+      const fillEl = document.getElementById('readiness-fill');
+      if (fillEl) {
+        const pct = Math.round((confidentCount / UNIT_IDS.length) * 100);
+        fillEl.style.width = `${pct}%`;
+      }
+
+      const noteEl = document.getElementById('readiness-note');
+      if (noteEl) {
+        if (confidentCount === UNIT_IDS.length) {
+          noteEl.textContent = `All 6 units marked confident — keep practising exam questions.`;
+        } else if (confidentCount > 0 || revisingCount > 0) {
+          noteEl.textContent = `${revisingCount} revising · ${UNIT_IDS.length - confidentCount - revisingCount} not started`;
+        } else {
+          noteEl.textContent = `Mark each unit below as you revise.`;
+        }
+      }
+
+      const resetBtn = document.getElementById('reset-progress-btn');
+      if (resetBtn) {
+        const hasAny = confidentCount > 0 || revisingCount > 0;
+        resetBtn.hidden = !hasAny;
+        if (!hasAny) {
+          resetBtn.dataset.armed = 'false';
+          resetBtn.textContent = `Reset`;
+        }
+      }
+    }
+
+    function applyFilters() {
+      const query = (appState.searchQuery || '').trim().toLowerCase();
+      const filter = appState.activeFilter || 'all';
+
+      const pillButtons = document.querySelectorAll('.filter-pill');
+      for (let i = 0; i < pillButtons.length; i++) {
+        const pill = pillButtons[i];
+        pill.setAttribute('aria-pressed', pill.dataset.filter === filter ? 'true' : 'false');
+      }
+
+      const paperVisibleCounts = {
+        paper1: 0,
+        paper2: 0,
+        paper3: 0
+      };
+      let totalVisible = 0;
+
+      const unitRows = document.querySelectorAll('.unit-row');
+      for (let i = 0; i < unitRows.length; i++) {
+        const row = unitRows[i];
+        const unitId = row.dataset.unitId || '';
+        const paper = row.dataset.paper || '';
+        const keywords = (row.dataset.keywords || '').toLowerCase();
+        const status = appState.statuses[unitId] || 'not-started';
+
+        let matchesFilter = false;
+        if (filter === 'all') {
+          matchesFilter = true;
+        } else if (filter === 'needs-revision') {
+          matchesFilter = status !== 'confident';
+        } else {
+          matchesFilter = paper === filter;
+        }
+
+        const matchesSearch = !query || keywords.indexOf(query) !== -1;
+        const isVisible = matchesFilter && matchesSearch;
+
+        row.hidden = !isVisible;
+        if (isVisible) {
+          totalVisible++;
+          if (Object.prototype.hasOwnProperty.call(paperVisibleCounts, paper)) {
+            paperVisibleCounts[paper]++;
+          }
+        }
+      }
+
+      const cardPaper1 = document.getElementById('card-paper1');
+      if (cardPaper1) cardPaper1.hidden = paperVisibleCounts.paper1 === 0;
+
+      const cardPaper2 = document.getElementById('card-paper2');
+      if (cardPaper2) cardPaper2.hidden = paperVisibleCounts.paper2 === 0;
+
+      const cardPaper3 = document.getElementById('card-paper3');
+      if (cardPaper3) cardPaper3.hidden = paperVisibleCounts.paper3 === 0;
+
+      const secondaryGrid = document.getElementById('secondary-papers-grid');
+      if (secondaryGrid) {
+        secondaryGrid.hidden = paperVisibleCounts.paper2 === 0 && paperVisibleCounts.paper3 === 0;
+      }
+
+      const emptyState = document.getElementById('empty-state');
+      const emptyDesc = document.getElementById('empty-desc');
+      if (emptyState) {
+        emptyState.hidden = totalVisible > 0;
+      }
+      if (emptyDesc && totalVisible === 0) {
+        if (filter === 'needs-revision' && !query) {
+          emptyDesc.textContent = `Every unit is marked confident. Switch to All papers to review them again.`;
+        } else if (query) {
+          emptyDesc.textContent = `No units matched "${appState.searchQuery.trim()}". Clear the search or show all units.`;
+        } else {
+          emptyDesc.textContent = `Try clearing your search term or switching back to all papers.`;
+        }
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            statuses: appState.statuses,
+            activeFilter: appState.activeFilter
+          });
+        } catch (err) {
+          /* Ignore host storage errors when running outside host */
+        }
+      }
+    }
+
+    function cycleUnitStatus(unitId) {
+      if (!Object.prototype.hasOwnProperty.call(appState.statuses, unitId)) return;
+      const current = appState.statuses[unitId] || 'not-started';
+      const idx = STATUS_ORDER.indexOf(current);
+      const next = STATUS_ORDER[(idx + 1) % STATUS_ORDER.length];
+      appState.statuses[unitId] = next;
+
+      renderStatuses();
+      applyFilters();
+      persistState();
+    }
+
+    function setPaperFilter(filter) {
+      appState.activeFilter = filter;
+      applyFilters();
+      persistState();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      applyFilters();
+    }
+
+    function clearAllFilters() {
+      appState.activeFilter = 'all';
+      appState.searchQuery = '';
+      const searchInput = document.getElementById('unit-search');
+      if (searchInput) searchInput.value = '';
+      applyFilters();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirm reset`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Reset`;
+      for (let i = 0; i < UNIT_IDS.length; i++) {
+        appState.statuses[UNIT_IDS[i]] = 'not-started';
+      }
+      renderStatuses();
+      applyFilters();
+      persistState();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.statuses && typeof saved.statuses === 'object') {
+              for (let i = 0; i < UNIT_IDS.length; i++) {
+                const id = UNIT_IDS[i];
+                const candidate = saved.statuses[id];
+                if (STATUS_ORDER.indexOf(candidate) !== -1) {
+                  appState.statuses[id] = candidate;
+                }
+              }
+            }
+            if (typeof saved.activeFilter === 'string') {
+              appState.activeFilter = saved.activeFilter;
+            }
+          }
+        } catch (err) {
+          /* Gracefully fall back to defaults */
+        }
+      }
+
+      renderStatuses();
+      applyFilters();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
 </body>
 </html>
